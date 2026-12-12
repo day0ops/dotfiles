@@ -102,6 +102,15 @@ function bash_completion() {
 	fi
 }
 
+# mise's own precmd/PROMPT_COMMAND hook re-prepends its shims on every prompt
+# redraw, so a one-time add_to_path would only win until the next prompt.
+# Registered after mise's hook (see shell-specific configuration below), this
+# re-prepends Rex's bin dir on every redraw too, keeping it first. No-ops via
+# add_to_path when $REX_BIN_DIR is unset (i.e. outside Rex's terminal).
+function _rex_path_prepend() {
+	add_to_path prepend "$REX_BIN_DIR"
+}
+
 # ----------------------------
 # Nix
 # ----------------------------
@@ -138,6 +147,14 @@ if [ -n "$brew_prefix" ] || [ -d "/nix/store" ]; then
 	eval "$(starship init "$shell")"
 fi
 
+# Default container backend: podman, with its socket resolved fresh each
+# shell (see docker-backend) instead of a hardcoded path that goes stale
+# when podman moves it. Swap for a session with `eval "$(docker-backend env
+# docker)"` (or orbstack/socktainer).
+if command -v podman > /dev/null 2>&1; then
+	eval "$(docker-backend env podman)" 2>/dev/null
+fi
+
 # load ~/.security/.soloio_ent_lic_exports file if it exists (no warning if absent)
 if [ -f "$HOME/.security/.soloio_ent_lic_exports" ]; then
 	set -a
@@ -161,15 +178,35 @@ if [[ $shell == "zsh" ]]; then
 		source <(fzf --zsh)
 	fi
 
+	# Registered after mise activate's own precmd hook above, so ours runs
+	# last in the same cycle and Rex's bin dir stays first in PATH
+	autoload -Uz add-zsh-hook
+	add-zsh-hook precmd _rex_path_prepend
+
 	# Default WORDCHARS includes "/", so backward-kill-word (Ctrl+W) treats a
 	# whole path as one word instead of stopping at each path segment.
 	WORDCHARS=${WORDCHARS//\//}
+
+	# Vanilla zsh ships no bindings for these xterm-style CSI sequences (only
+	# oh-my-zsh/prezto add them), so Delete/Home/End land unbound and the
+	# trailing byte of the sequence (e.g. "~" for Delete) gets self-inserted.
+	zmodload zsh/terminfo
+	# shellcheck disable=SC2154 # terminfo is a zsh assoc array from zmodload above, not a bash var
+	bindkey "${terminfo[kdch1]}" delete-char
+	# shellcheck disable=SC2154
+	bindkey "${terminfo[khome]}" beginning-of-line
+	# shellcheck disable=SC2154
+	bindkey "${terminfo[kend]}" end-of-line
 
 elif [[ $shell == "bash" ]]; then
 	bash_completion
 	if [ -n "$brew_prefix" ]; then
 		eval "$(fzf --bash)"
 	fi
+
+	# Appended after mise's own PROMPT_COMMAND entry above, so ours runs last
+	# in the same cycle and Rex's bin dir stays first in PATH
+	PROMPT_COMMAND="${PROMPT_COMMAND};_rex_path_prepend"
 
 fi
 

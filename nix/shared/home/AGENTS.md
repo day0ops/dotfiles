@@ -34,6 +34,13 @@
 
 - Before using "dynamic workflows", "ultra code" or any harness feature that immediately spawns a large swarm of subagents, always explain the tradeoffs and ask the user for explicit approval.
 
+## Artifacts
+
+- Save every final deliverable you generate (documents such as PDF, DOCX, PPTX, XLSX, Markdown or HTML reports, and images or diagrams such as PNG, SVG, JPG) to `${CLAUDE_ARTIFACTS_DIR:-$HOME/Projects/claude}/<project>/<YYYY-MM-DD>-<name>.<ext>`, where `<project>` is the current repository or working directory name. This applies to output produced through skills too.
+- Create the directory if it is missing. Never overwrite an existing file, append a numeric suffix instead (`-2`, `-3`, ...).
+- Only save deliverables the user asked for, not intermediates, build outputs or scratch files. If the deliverable must also live inside the project (e.g. a committed doc), keep it there and save a copy to the artifacts directory.
+- Tell the user the saved path.
+
 ## Workflow
 
 ### Planning the work
