@@ -21,6 +21,13 @@
       "headers": {
         "x-api-key": "${HIVEMIND_PAT}"
       }
+    },
+    "asana": {
+      "url": "https://mcp.asana.com/v2/mcp",
+      "auth": {
+        "CLIENT_ID": "${env:ASANA_CLIENT_ID}",
+        "CLIENT_SECRET": "${env:ASANA_CLIENT_SECRET}"
+      }
     }
   }
 }

@@ -37,5 +37,20 @@ in
     apply = lib.unique;
   };
 
-  config.home.packages = map (name: llmAgentPackages.${name}) config.llmAgents;
+  config.home.packages =
+    map (name: llmAgentPackages.${name}) config.llmAgents
+    ++ lib.optional (builtins.elem "claude-code" config.llmAgents) (
+      # Auto-loads MCP servers distributed via stow/shared/.claude/mcp-servers.json.
+      # The literal store path keeps the wrapper statically resolvable by tools
+      # that inspect it without executing it. hiPrio wins the bin/claude collision.
+      lib.hiPrio (
+        pkgs.writeShellScriptBin "claude" ''
+          MCP_CONFIG="$HOME/.claude/mcp-servers.json"
+          if [ -f "$MCP_CONFIG" ]; then
+            exec "${llmAgentPackages.claude-code}/bin/claude" --mcp-config "$MCP_CONFIG" "$@"
+          fi
+          exec "${llmAgentPackages.claude-code}/bin/claude" "$@"
+        ''
+      )
+    );
 }
