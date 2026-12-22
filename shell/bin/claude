@@ -20,7 +20,9 @@ fi
 # selects the work profile)
 MCP_CONFIG="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/mcp-servers.json"
 if [ -f "$MCP_CONFIG" ]; then
-  exec "$CLAUDE_BINARY" --mcp-config "$MCP_CONFIG" "$@"
+  # --mcp-config takes a variadic list; the `=` form stops it from swallowing
+  # positional args that follow (e.g. `claude mcp add --transport ...`).
+  exec "$CLAUDE_BINARY" "--mcp-config=$MCP_CONFIG" "$@"
 else
   exec "$CLAUDE_BINARY" "$@"
 fi

@@ -1,6 +1,10 @@
 ---
 name: plan-interview
-description: Before creating a plan, interview the user
+description: >-
+  Before creating an implementation plan, interview the user instead of
+  writing the plan straight away. Use when the user asks for a plan, a
+  design, or an approach to a non-trivial task. Examples: "write a plan for
+  X", "how should we approach Y", "design a solution for Z".
 user-invocable: true
 disable-model-invocation: false
 ---

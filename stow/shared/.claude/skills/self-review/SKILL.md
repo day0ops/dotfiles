@@ -68,5 +68,3 @@ _Adapted from the "laziness ladder" in
 3. Evaluate against the criteria above and the laziness ladder
 4. If you find issues, fix them
 5. Summarize what you reviewed and any changes made
-
-$ARGUMENTS
