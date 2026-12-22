@@ -105,8 +105,8 @@ You may do multiple rounds of AskUserQuestion here, one round per step,
 especially if there are more than 3 steps or many clarification questions.
 Iterate as much as needed.
 
-IMPORTANT: Pay special attention to places where the user corrected you during
-the session, to help inform your design.
+Pay special attention to places where the user corrected you during the
+session, to help inform your design.
 
 **Round 4: Final questions**
 
@@ -117,8 +117,8 @@ the session, to help inform your design.
 - You can also ask for any other gotchas or things to watch out for, if it's
   still unclear.
 
-Stop interviewing once you have enough information. IMPORTANT: Don't over-ask
-for simple processes!
+Stop interviewing once you have enough information, and don't over-ask for
+simple processes.
 
 ### Step 3: Write the SKILL.md
 

@@ -15,9 +15,8 @@ is created (`gh` CLI, GitHub MCP tools, API).
 
 - Always create draft PRs.
 - Assign the PR to me (the author), not to Claude or a bot identity.
-- Keep PR titles, descriptions, and comments concise and clear.
-- Include only useful information. Remove redundancy and over-explanation.
-- Prefer explicitness and clarity over verbosity.
+- Keep PR titles, descriptions, and comments concise and explicit. Include only
+  useful information — remove redundancy and over-explanation.
 - Express Why/What/Notes content as concise, to-the-point bullet lists. Avoid
   prose paragraphs.
 - All references to functions, libraries, projects, products must be linked.

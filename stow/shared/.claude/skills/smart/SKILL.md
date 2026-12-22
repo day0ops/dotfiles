@@ -2,7 +2,7 @@
 name: smart
 description:
   "Run a task through a budget-aware multi-model pipeline from a Fable/Opus main
-  chat that never switches model: plan and interview, orchestrate Sonnet 4.5
+  chat that never switches model: plan and interview, orchestrate Sonnet 5
   implementer subagents, then self-review. Use when the user wants planning,
   implementation, and review handled by different models."
 user-invocable: true
@@ -46,13 +46,12 @@ definition, so the sub-context switches model for you:
 | Phase / role     | Runs in                      | Model          | Effort |
 | ---------------- | ---------------------------- | -------------- | ------ |
 | Plan & interview | main chat                    | Fable (→ Opus) | xhigh  |
-| Implement        | `impl-worker` subagents      | Sonnet 4.5     | medium |
+| Implement        | `impl-worker` subagents      | Sonnet 5       | medium |
 | Research         | `researcher` subagents       | Haiku          | low    |
 | Review           | main chat + `reviewer` (opt) | Fable (→ Opus) | xhigh  |
 
 Set the main chat to Fable (or Opus) at `xhigh` effort once, at the start. The
-`impl-worker` pins the full ID `claude-sonnet-4-5`, because the bare `sonnet`
-alias resolves to Sonnet 5 — the pricier model we don't want here.
+`impl-worker` pins the full ID `claude-sonnet-5` directly.
 
 ## Shared brain: MEMORY.md
 
@@ -97,7 +96,7 @@ it, recording the decision in `MEMORY.md`.
    pick the lowest workable rung: does it need to exist at all, and can existing
    code, the standard library, a native feature, or an already-installed
    dependency do it before anything new is written? Record the chosen approach
-   in the plan so it flows into the task specs — the Sonnet 4.5 workers
+   in the plan so it flows into the task specs — the Sonnet 5 workers
    implement the rung you picked rather than exercising this judgment
    themselves. Never trim safety (validation, security, error handling,
    accessibility).
@@ -117,7 +116,7 @@ yourself.**
    done criteria). Include the minimal approach chosen in planning — which
    existing code, stdlib, native feature, or dependency to use — so the worker
    builds that, not its own idea of the solution.
-2. **Delegate.** Spawn an `impl-worker` (Sonnet 4.5) subagent per task. Keep the
+2. **Delegate.** Spawn an `impl-worker` (Sonnet 5) subagent per task. Keep the
    spawn prompt short: point it at its `MEMORY.md` section and the relevant
    files. Independent tasks can run in parallel; give each worker a disjoint set
    of files to avoid conflicts.
@@ -142,5 +141,3 @@ yourself.**
    in full, not just diffs.
 3. Fix issues found, or delegate fixes back to an `impl-worker` if mechanical.
 4. Record findings and fixes in `MEMORY.md`, then summarize for the user.
-
-$ARGUMENTS

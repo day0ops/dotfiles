@@ -262,8 +262,3 @@ querying diagnostics again.
   typing) whenever possible.
 - Always use command substitution + `grep -v` to suppress the `NVIM_APPNAME`
   warning (see Prerequisites).
-
-## Workflows
-
-For common Neovim workflows (LSP interaction, debugging, plugin management),
-see the `references/` directory.
